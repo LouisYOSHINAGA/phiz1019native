@@ -1,6 +1,6 @@
 # φZ-1019 Native Quick Start Guide
 
-対象バージョン：0.1.0-beta.1
+対象バージョン：1.0.0
 
 ![Editor](img/phiz1019_editor_modern.png)
 
@@ -77,7 +77,7 @@ Editor画面は次の10個の要素から構成されます。
 Editor画面に表示されている方は、ボタンに色が付いて表示されます。
 表示されていない方のボタンもしくは音色名を押下すると、Editor画面がその音色に切り替わります。
 表示されている方を押下すると、[Browser画面](#4-機能概要---browser画面)に遷移します。
-音色名の右側の戻り/送りボタン（◀ ▶）、もしくは`Shift` + {`p`|`n`}（p: Previous, n: Next）の押下により、音色リストの前/次の音色を読み込みます。
+音色名の右側の戻り/送りボタン（◀/▶）、もしくは`Shift` + {`p`|`n`}（p: Previous, n: Next）の押下により、音色リストの前/次の音色を読み込みます。
 編集して保存されていない音色には、音色名の左側に`*`が表示されます。
 
 ### 03. Oscilloscope
@@ -175,64 +175,65 @@ Sub Toneの選択中にPreset Listの空き領域を押下すると、Sub Tone�
 ## 5. 機能概要 - Option画面
 [Title Bar](#01-title-bar)を押下すると表示されます。
 バージョンやライセンスなどの情報を表示するほか、Skin（`Skin`）と画面の拡大率（`Size`）を選択できます。
-`Close`ボタンもしくは`Esc`の押下により閉じます。
 
 ![Option](img/phiz1019_option_modern.png)
 
 ---
 
-## 6. MIDI
+## 6. MIDI CC
 Editor画面のパラメータは、すべてCCで操作できます。
-表の「対象」が「音色」のCCはCC 35で選択した音色（Tone/Sub Tone）に、「Line」のCCはCC 35で選択した音色のうちCC 3で選択したLine（LINE 1/LINE 2）に作用します。
-例えば、CC 35 = 127、CC 3 = 0のとき、CC 89はSub ToneのLINE 1の`1st`の波形を操作します。
-CCの値（0..127）は、各パラメータの範囲に換算されます（0..99のパラメータでは127が99、2択のパラメータでは0..63と64..127）。
+CCの値（0..127）は、各パラメータの範囲に換算されます。
+
+φZ-1019では、ToneとSub Tone、LINE 1とLINE 2がそれぞれ同じパラメータを持つため、同じ種類のパラメータには共通のCC番号が割り当てられています。
+音色やLineのパラメータを操作する際は、先にCC 35で操作対象の音色（0..63：Tone、64..127：Sub Tone）を、CC 3で操作対象のLine（0..63：LINE 1、64..127：LINE 2）を選択してください。
+表の「対象」が「音色」のCCはCC 35で選択した音色に、「Line」のCCはCC 35で選択した音色のうちCC 3で選択したLineに作用します。
+「全体」のCCは、CC 35・CC 3の選択に関わらず作用します。
+
+Toneの音色はProgram Changeで切り替えることができます。
 
 | CC | パラメータ | 対象 | 値 |
 |---|---|---|---|
-| 3 | CCで操作するLine | 全体 | LINE 1/LINE 2 |
+| 3 | 操作対象Line | 全体 | LINE 1, LINE 2 |
 | 7 | Volume | 全体 | 0..127 |
-| 9 | Line Select | 音色 | 1/2/1+1'/1+2' |
+| 9 | Line Select | 音色 | 1, 2, 1+1', 1+2' |
 | 14..21 | DCO EG Rate 1..8 | Line | 0..99 |
 | 22..28 | DCO EG Level 1..7 | Line | 0..99 |
-| 29 | DCO EG Sus | Line | OFF/1..7 |
+| 29 | DCO EG Sus | Line | OFF, 1..7 |
 | 30 | DCO EG End | Line | 2..8 |
-| 31 | Tune Oct | 音色 | -1/0/+1 |
-| 35 | CCで操作する音色 | 全体 | Tone/Sub Tone |
-| 41 | Sub Tone | 全体 | OFF/ON |
+| 31 | Tune Oct | 音色 | -1, 0, +1 |
+| 35 | 操作対象音色 | 全体 | Tone, Sub Tone |
+| 41 | Sub Tone | 全体 | OFF, ON |
 | 46..53 | DCW EG Rate 1..8 | Line | 0..99 |
 | 54..60 | DCW EG Level 1..7 | Line | 0..99 |
-| 61 | DCW EG Sus | Line | OFF/1..7 |
+| 61 | DCW EG Sus | Line | OFF, 1..7 |
 | 62 | DCW EG End | Line | 2..8 |
 | 63 | DCW KF | Line | 0..9 |
 | 76 | Vibrato Rate | 音色 | 0..99 |
 | 77 | Vibrato Depth | 音色 | 0..99 |
 | 78 | Vibrato Delay | 音色 | 0..99 |
 | 79 | Sub Vol | 全体 | 1..9 |
-| 80 | Tune Fine | 音色 | -100..+100 |
-| 81 | Modulation | 音色 | OFF/Ring/Noise |
-| 82 | Vibrato | 音色 | OFF/ON |
+| 80 | Tune Fine | 音色 | -100..0..+100 |
+| 81 | Modulation | 音色 | OFF, Ring, Noise |
+| 82 | Vibrato | 音色 | OFF, ON |
 | 83 | Vibrato Wave | 音色 | 1..4 |
-| 85 | Detune Oct | 音色 | -3..+3 |
-| 86 | Detune Note | 音色 | -11..+11 |
-| 87 | Detune Fine | 音色 | -60..+60 |
-| 88 | Sub Toneに読み込む音色 | 全体 | 音色リストの番号（000..127） |
+| 85 | Detune Oct | 音色 | -3..0..+3 |
+| 86 | Detune Note | 音色 | -11..0..+11 |
+| 87 | Detune Fine | 音色 | -60..0..+60 |
+| 88 | Sub Tone Preset | 全体 | 0..127 |
 | 89 | Waveform 1st | Line | 1..8 |
-| 90 | Waveform 2nd | Line | OFF/1..8 |
+| 90 | Waveform 2nd | Line | OFF, 1..8 |
 | 102..109 | DCA EG Rate 1..8 | Line | 0..99 |
 | 110..116 | DCA EG Level 1..7 | Line | 0..99 |
-| 117 | DCA EG Sus | Line | OFF/1..7 |
+| 117 | DCA EG Sus | Line | OFF, 1..7 |
 | 118 | DCA EG End | Line | 2..8 |
 | 119 | DCA KF | Line | 0..9 |
 | 126 | Mono | 全体 | 任意 |
 | 127 | Poly | 全体 | 任意 |
 
-すべてのパラメータは、DAWのオートメーションでも操作できます。
-Sub Toneのパラメータには、名前の先頭に`Sub `が付きます。
-
 ---
 
 ## 7. ライセンスとクレジット
-- 開発：Louis YOSHINAGA（Nareshika Works）
+- 開発：Louis YOSHINAGA
 - Webサイト：https://github.com/LouisYOSHINAGA/phiz1019native
 - 連絡先：9dutat.e@gmail.com
 - ライセンス：φZ-1019は無償で使用できます。

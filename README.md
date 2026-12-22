@@ -6,7 +6,7 @@
 内部の挙動は、実機の録音波形の解析のみから推定しています。
 
 - [ダウンロード（Releases）](https://github.com/LouisYOSHINAGA/phiz1019native/releases)
-- [Quick Start Guide](QSG_JP.md)
+- [Quick Start Guide](https://github.com/LouisYOSHINAGA/phiz1019native/blob/main/QSG_JP.pdf)
 - [不具合の報告（Issues）](https://github.com/LouisYOSHINAGA/phiz1019native/issues)
 - [ライセンス](LICENSE)
 - 連絡先：9dutat.e@gmail.com
@@ -34,7 +34,7 @@
 Its internal behavior was inferred solely from audio recordings of the original hardware.
 
 - [Download (Releases)](https://github.com/LouisYOSHINAGA/phiz1019native/releases)
-- [Quick Start Guide](QSG_EN.md)
+- [Quick Start Guide](https://github.com/LouisYOSHINAGA/phiz1019native/blob/main/QSG_EN.pdf)
 - [Report a bug (Issues)](https://github.com/LouisYOSHINAGA/phiz1019native/issues)
 - [License](LICENSE)
 - Contact: [9dutat.e@gmail.com](mailto:9dutat.e@gmail.com)
